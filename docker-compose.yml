@@ -1,0 +1,16 @@
+services:
+  db_officina:
+    image: mysql:8.0
+    container_name: mysql_officina
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: officina_db
+      MYSQL_USER: user_officina
+      MYSQL_PASSWORD: userpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+volumes:
+  db_data:
