@@ -34,4 +34,20 @@ public class ClienteService{
         }
         return ready;
     }
+
+    // Travaso inverso: dal Web (DTO) al Database (Entity)
+    public ClienteDTO salvaCliente(ClienteDTO dto) {
+        Cliente entity = new Cliente();
+        entity.setNome(dto.getNome());
+        entity.setCognome(dto.getCognome());
+        entity.setEmail(dto.getEmail());
+        entity.setTelefono(dto.getTelefono());
+
+        // Il magazziniere salva fisicamente nel DB e ci restituisce l'oggetto con l'ID auto-generato
+        Cliente salvato = clienteRepo.save(entity);
+
+        // Aggiorniamo il DTO con l'ID appena creato e lo restituiamo come ricevuta
+        dto.setIdCliente(salvato.getIdCliente());
+        return dto;
+    }
 }
