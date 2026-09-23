@@ -1,6 +1,3 @@
-DROP DATABASE IF EXISTS GestioneOfficina;
-CREATE DATABASE IF NOT EXISTS GestioneOfficina;
-USE GestioneOfficina;
 
 CREATE TABLE CLIENTE (
                          ID_Cliente INT AUTO_INCREMENT PRIMARY KEY,
