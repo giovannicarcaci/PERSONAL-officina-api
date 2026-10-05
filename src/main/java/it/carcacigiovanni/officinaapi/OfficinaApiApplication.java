@@ -23,17 +23,17 @@ public class OfficinaApiApplication {
             System.out.println("INTERVENTI IN DATABASE:");
 
             interventoRepo.findAll().forEach(intervento -> {
-                System.out.println("- Intervento ID: " + intervento.getIdIntervento() + " | Tipo: " + intervento.getTipoIntervento());
+                System.out.println("- Intervento ID: " + intervento.getIdIntervention() + " | Tipo: " + intervento.getInterventionType());
 
                 // Navighiamo dall'intervento al veicolo
-                System.out.println("  Veicolo: " + intervento.getVeicolo().getMarca() + " " + intervento.getVeicolo().getModello() + " (" + intervento.getVeicolo().getTarga() + ")");
+                System.out.println("  Veicolo: " + intervento.getVehicle().getBrand() + " " + intervento.getVehicle().getModel() + " (" + intervento.getVehicle().getPlate() + ")");
 
                 // Navighiamo dal veicolo fino al cliente
-                System.out.println("  Proprietario: " + intervento.getVeicolo().getCliente().getNome() + " " + intervento.getVeicolo().getCliente().getCognome());
+                System.out.println("  Proprietario: " + intervento.getVehicle().getClient().getName() + " " + intervento.getVehicle().getClient().getSurname());
 
                 // Controlliamo se c'è una promozione applicata
-                if (intervento.getPromozione() != null) {
-                    System.out.println("  Promo Applicata: " + intervento.getPromozione().getNomePromo() + " (-" + intervento.getPromozione().getScontoPercentuale() + "%)");
+                if (intervento.getPromotion() != null) {
+                    System.out.println("  Promo Applicata: " + intervento.getPromotion().getPromoName() + " (-" + intervento.getPromotion().getPercentDiscount() + "%)");
                 }
             });
 

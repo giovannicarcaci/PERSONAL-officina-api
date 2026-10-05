@@ -1,9 +1,9 @@
 package it.carcacigiovanni.officinaapi.repositories;
 
-import it.carcacigiovanni.officinaapi.entities.Cliente;
+import it.carcacigiovanni.officinaapi.entities.Client;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
+public interface ClientRepository extends JpaRepository<Client, Integer> {
 }

@@ -25,5 +25,5 @@ public class Sinistro {
 
     @OneToOne
     @JoinColumn(name = "ID_Intervento", nullable = false, unique = true)
-    private Intervento intervento;
+    private Intervention intervention;
 }

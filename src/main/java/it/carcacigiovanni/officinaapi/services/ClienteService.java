@@ -1,53 +1,54 @@
 package it.carcacigiovanni.officinaapi.services;
 
-import it.carcacigiovanni.officinaapi.dto.ClienteDTO;
-import it.carcacigiovanni.officinaapi.entities.Cliente;
-import it.carcacigiovanni.officinaapi.repositories.ClienteRepository;
+import it.carcacigiovanni.officinaapi.dto.ClientDTO;
+import it.carcacigiovanni.officinaapi.entities.Client;
+import it.carcacigiovanni.officinaapi.mappers.ClientMapper;
+import it.carcacigiovanni.officinaapi.repositories.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ClienteService{
 
     @Autowired //inietta la repo senza dover chiamare new ClienteRepository
-    private ClienteRepository clienteRepo;
+    private ClientRepository clienteRepo;
 
-    public List<ClienteDTO> getAllClients(){
+    @Autowired
+    private ClientMapper clientMapper;
 
-        List<Cliente> grezzi = clienteRepo.findAll(); //prendiamo i blocchi grezzi dal db
-
-        List<ClienteDTO> ready= new ArrayList<>(); //scatola vuota per i pacchetti da spedire
-
-        //travaso pezzo per pezzo
-        for(Cliente c: grezzi){
-            ClienteDTO dto= new ClienteDTO();
-            dto.setIdCliente(c.getIdCliente());
-            dto.setNome(c.getNome());
-            dto.setCognome(c.getCognome());
-            dto.setEmail(c.getEmail());
-            dto.setTelefono(c.getTelefono());
-
-            ready.add(dto);
-        }
-        return ready;
+    public List<ClientDTO> getAllClients(){
+        return clienteRepo.findAll()
+                .stream()
+                .map(clientMapper::toDTO)
+                .toList();
     }
 
     // Travaso inverso: dal Web (DTO) al Database (Entity)
-    public ClienteDTO salvaCliente(ClienteDTO dto) {
-        Cliente entity = new Cliente();
-        entity.setNome(dto.getNome());
-        entity.setCognome(dto.getCognome());
-        entity.setEmail(dto.getEmail());
-        entity.setTelefono(dto.getTelefono());
+    public ClientDTO salvaCliente(ClientDTO dto) {
+        Client entity= clientMapper.toEntity(dto);
 
-        // Il magazziniere salva fisicamente nel DB e ci restituisce l'oggetto con l'ID auto-generato
-        Cliente salvato = clienteRepo.save(entity);
+        Client saved= clienteRepo.save(entity);
 
-        // Aggiorniamo il DTO con l'ID appena creato e lo restituiamo come ricevuta
-        dto.setIdCliente(salvato.getIdCliente());
-        return dto;
+        return clientMapper.toDTO(saved);
+    }
+
+    public ClientDTO updateClient(Integer id, ClientDTO dtoUpdate){
+        Client entity= clienteRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Client not found"));
+
+        entity.setName(dtoUpdate.getNome());
+        entity.setSurname(dtoUpdate.getCognome());
+        entity.setEmail(dtoUpdate.getEmail());
+        entity.setPhone(dtoUpdate.getTelefono());
+        clienteRepo.save(entity);
+        dtoUpdate.setIdCliente(id);
+        return dtoUpdate;
+    }
+
+    public void removeClient(Integer id){
+        if(!clienteRepo.existsById(id)) throw new RuntimeException("Client not found");
+        clienteRepo.deleteById(id);
     }
 }

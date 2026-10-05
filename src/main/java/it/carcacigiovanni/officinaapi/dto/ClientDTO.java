@@ -3,7 +3,7 @@ package it.carcacigiovanni.officinaapi.dto;
 import lombok.Data;
 
 @Data
-public class ClienteDTO {
+public class ClientDTO {
     private Integer idCliente;
     private String nome;
     private String cognome;

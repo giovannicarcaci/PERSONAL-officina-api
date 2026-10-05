@@ -9,19 +9,19 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Entity
 @Table(name="PROMOZIONE")
-public class Promozione{
+public class Promotion {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="ID_Promo") private Integer idPromo;
 
     @Column(name = "Nome_Promo", length = 100, nullable = false)
-    private String nomePromo;
+    private String promoName;
 
     @Column(name = "Sconto_Percentuale", nullable = false)
-    private Integer scontoPercentuale;
+    private Integer percentDiscount;
 
     @Column(name = "Data_Inizio", nullable = false)
-    private LocalDate dataInizio;
+    private LocalDate startDate;
 
     @Column(name = "Data_Fine", nullable = false)
-    private LocalDate dataFine;
+    private LocalDate endDate;
 }

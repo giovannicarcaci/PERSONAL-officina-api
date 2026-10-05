@@ -16,7 +16,7 @@ public class DettaglioIntervento {
     @ManyToOne
     @MapsId("idIntervento")
     @JoinColumn(name = "ID_Intervento")
-    private Intervento intervento;
+    private Intervention intervention;
 
     @ManyToOne
     @MapsId("codiceArticolo")

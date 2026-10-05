@@ -9,35 +9,35 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Entity
 @Table(name = "INTERVENTO")
-public class Intervento {
+public class Intervention {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_Intervento")
-    private Integer idIntervento;
+    private Integer idIntervention;
 
     @Column(name = "Tipo_Intervento", nullable = false)
-    private String tipoIntervento;
+    private String InterventionType;
 
     @Column(name = "Data_Inizio", nullable = false)
-    private LocalDate dataInizio;
+    private LocalDate startDate;
 
     @Column(name = "Data_Fine")
-    private LocalDate dataFine;
+    private LocalDate endDate;
 
     @Column(name = "Ore_Manodopera")
-    private Double oreManodopera = 0.0;
+    private Double laborHours = 0.0;
 
     @Column(name = "Costo_Manodopera")
-    private Double costoManodopera = 0.0;
+    private Double laborCost = 0.0;
 
     @Column(name = "Diagnosi", columnDefinition = "TEXT")
-    private String diagnosi;
+    private String diagnostic;
 
     @ManyToOne
     @JoinColumn(name = "Targa", nullable = false)
-    private Veicolo veicolo;
+    private Vehicle vehicle;
 
     @ManyToOne
     @JoinColumn(name = "ID_Promo")
-    private Promozione promozione;
+    private Promotion promotion;
 }

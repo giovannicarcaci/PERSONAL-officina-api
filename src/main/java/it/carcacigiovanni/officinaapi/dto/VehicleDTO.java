@@ -3,7 +3,7 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Data
-public class VeicoloDTO {
+public class VehicleDTO {
     private String targa;
     private String marca;
     private String modello;

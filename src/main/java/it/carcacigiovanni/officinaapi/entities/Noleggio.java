@@ -19,7 +19,7 @@ public class Noleggio {
 
     @ManyToOne
     @JoinColumn(name = "ID_Intervento", nullable = false)
-    private Intervento intervento;
+    private Intervention intervention;
 
     @ManyToOne
     @JoinColumn(name = "Targa_Sostitutivo", nullable = false)

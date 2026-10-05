@@ -1,6 +1,6 @@
 package it.carcacigiovanni.officinaapi.controllers;
 
-import it.carcacigiovanni.officinaapi.dto.ClienteDTO;
+import it.carcacigiovanni.officinaapi.dto.ClientDTO;
 import it.carcacigiovanni.officinaapi.services.ClienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,13 +15,24 @@ public class ClienteController {
     private ClienteService clienteService;
 
     @GetMapping //associa getClienti() alla richiesta HTTP GET
-    public List<ClienteDTO> getClienti() {
+    public List<ClientDTO> getClients() {
         return clienteService.getAllClients();
     }
 
     @PostMapping
-    public ClienteDTO aggiungiCliente(@RequestBody ClienteDTO nuovoCliente) {
+    public ClientDTO addClients(@RequestBody ClientDTO nuovoCliente) {
         // @RequestBody prende il JSON in arrivo da internet e lo converte automaticamente in ClienteDTO
         return clienteService.salvaCliente(nuovoCliente);
     }
+
+    @PutMapping("/{id}")
+    public ClientDTO updateClient(@PathVariable Integer id, @RequestBody ClientDTO updated){
+        return clienteService.updateClient(id,updated);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteClient(@PathVariable Integer id){
+        clienteService.removeClient(id);
+    }
+
 }

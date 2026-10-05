@@ -1,7 +1,7 @@
 package it.carcacigiovanni.officinaapi.controllers;
 
-import it.carcacigiovanni.officinaapi.dto.VeicoloDTO;
-import it.carcacigiovanni.officinaapi.services.VeicoloService;
+import it.carcacigiovanni.officinaapi.dto.VehicleDTO;
+import it.carcacigiovanni.officinaapi.services.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,15 +12,15 @@ import java.util.List;
 public class VeicoloController {
 
     @Autowired
-    private VeicoloService veicoloService;
+    private VehicleService vehicleService;
 
     @GetMapping
-    public List<VeicoloDTO> getVeicoli() {
-        return veicoloService.getTuttiIVeicoli();
+    public List<VehicleDTO> getVeicoli() {
+        return vehicleService.getTuttiIVeicoli();
     }
 
     @PostMapping
-    public VeicoloDTO aggiungiVeicolo(@RequestBody VeicoloDTO nuovoVeicolo) {
-        return veicoloService.salvaVeicolo(nuovoVeicolo);
+    public VehicleDTO aggiungiVeicolo(@RequestBody VehicleDTO nuovoVeicolo) {
+        return vehicleService.salvaVeicolo(nuovoVeicolo);
     }
 }

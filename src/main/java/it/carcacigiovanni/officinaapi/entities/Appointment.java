@@ -9,19 +9,19 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "APPUNTAMENTO")
-public class Appuntamento {
+public class Appointment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_Appuntamento")
-    private Integer idAppuntamento;
+    private Integer idAppointment;
 
     @Column(name = "DataOra", nullable = false)
-    private LocalDateTime dataOra;
+    private LocalDateTime hourDate;
 
     @Column(name = "Stato_Accettazione")
-    private String statoAccettazione;
+    private String acceptState;
 
     @ManyToOne
     @JoinColumn(name = "Targa", nullable = false)
-    private Veicolo veicolo;
+    private Vehicle vehicle;
 }
